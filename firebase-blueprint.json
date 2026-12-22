@@ -1,0 +1,220 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe workspace user profile without PII fields.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching path userId.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google Sign-In.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional avatar URL.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["ownerId", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Isolated PII document storing the authenticated user's email.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching parent userId.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address isolated from public profile.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "email", "createdAt", "updatedAt"]
+    },
+    "SavedConnector": {
+      "title": "SavedConnector",
+      "description": "Saved external server/website/GitHub connector preset (never stores tokens or passwords).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["api_poll", "ws_client", "mqtt", "website", "github"]
+        },
+        "serverType": {
+          "type": "string",
+          "enum": [
+            "web_server",
+            "app_server",
+            "database_server",
+            "file_server",
+            "mail_server",
+            "dns_server",
+            "ftp_server",
+            "proxy_server",
+            "game_server",
+            "cloud_server",
+            "dhcp_server",
+            "print_server"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "defaultNodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "intervalMs": {
+          "type": "number",
+          "description": "Polling interval in milliseconds between 2000 and 300000."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "mode",
+        "serverType",
+        "endpoint",
+        "topic",
+        "defaultNodeId",
+        "intervalMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedSnapshot": {
+      "title": "SavedSnapshot",
+      "description": "Saved telemetry investigation snapshot for cross-device history review.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sourceLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "rootCause": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["nominal", "warning", "critical"]
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["nominal", "medium", "high", "critical"]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "anomalyCount": {
+          "type": "number"
+        },
+        "windowSize": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "sourceLabel",
+        "rootCause",
+        "status",
+        "severity",
+        "confidence",
+        "anomalyCount",
+        "windowSize",
+        "summary",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User workspace profile (non-PII fields only)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Isolated private account document holding PII (email)."
+    },
+    "/users/{userId}/connectors/{connectorId}": {
+      "schema": { "$ref": "#/entities/SavedConnector" },
+      "description": "User-owned saved server, website, and GitHub connector presets (credentials excluded)."
+    },
+    "/users/{userId}/snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/SavedSnapshot" },
+      "description": "User-owned saved telemetry investigation snapshots."
+    }
+  }
+}

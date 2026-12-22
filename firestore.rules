@@ -1,0 +1,239 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function hasParentUser(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.ownerId is string &&
+        data.ownerId == userId &&
+        data.ownerId.size() <= 128 &&
+        data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.displayName is string &&
+        data.displayName.size() >= 1 &&
+        data.displayName.size() <= 80 &&
+        (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateAccount(data, userId) {
+      return data.ownerId is string &&
+        data.ownerId == userId &&
+        data.ownerId.size() <= 128 &&
+        data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 160 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidConnectorMode(mode) {
+      return mode is string && mode in ['api_poll', 'ws_client', 'mqtt', 'website', 'github'];
+    }
+
+    function isValidServerType(serverType) {
+      return serverType is string && serverType in [
+        'web_server',
+        'app_server',
+        'database_server',
+        'file_server',
+        'mail_server',
+        'dns_server',
+        'ftp_server',
+        'proxy_server',
+        'game_server',
+        'cloud_server',
+        'dhcp_server',
+        'print_server'
+      ];
+    }
+
+    function isValidSavedConnector(data, userId) {
+      return data.ownerId is string &&
+        data.ownerId == userId &&
+        data.ownerId.size() <= 128 &&
+        data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.name is string &&
+        data.name.size() >= 1 &&
+        data.name.size() <= 80 &&
+        isValidConnectorMode(data.mode) &&
+        isValidServerType(data.serverType) &&
+        data.endpoint is string &&
+        data.endpoint.size() >= 1 &&
+        data.endpoint.size() <= 300 &&
+        data.topic is string &&
+        data.topic.size() <= 200 &&
+        data.defaultNodeId is string &&
+        data.defaultNodeId.size() >= 1 &&
+        data.defaultNodeId.size() <= 64 &&
+        data.intervalMs is number &&
+        data.intervalMs >= 2000 &&
+        data.intervalMs <= 300000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSavedSnapshot(data, userId) {
+      return data.ownerId is string &&
+        data.ownerId == userId &&
+        data.ownerId.size() <= 128 &&
+        data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.sourceLabel is string &&
+        data.sourceLabel.size() >= 1 &&
+        data.sourceLabel.size() <= 96 &&
+        data.rootCause is string &&
+        data.rootCause.size() >= 1 &&
+        data.rootCause.size() <= 120 &&
+        data.status is string &&
+        data.status in ['nominal', 'warning', 'critical'] &&
+        data.severity is string &&
+        data.severity in ['nominal', 'medium', 'high', 'critical'] &&
+        data.confidence is number &&
+        data.confidence >= 0 &&
+        data.confidence <= 1 &&
+        data.anomalyCount is number &&
+        data.anomalyCount >= 0 &&
+        data.anomalyCount <= 10000 &&
+        data.windowSize is number &&
+        data.windowSize >= 0 &&
+        data.windowSize <= 10000 &&
+        data.summary is string &&
+        data.summary.size() <= 600 &&
+        data.createdAt is timestamp;
+    }
+
+    // Public-safe user profile (no PII)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isVerifiedOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().keys().hasAll(['ownerId', 'displayName', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['ownerId', 'displayName', 'photoUrl', 'createdAt', 'updatedAt']) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoUrl', 'updatedAt']);
+      allow delete: if false;
+
+      // Isolated PII subcollection
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && docId == 'account' && isOwner(userId);
+        allow list: if false;
+        allow create: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(docId) &&
+          docId == 'account' &&
+          isValidPrivateAccount(incoming(), userId) &&
+          incoming().keys().hasAll(['ownerId', 'email', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['ownerId', 'email', 'createdAt', 'updatedAt']) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          hasParentUser(userId);
+        allow update: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(docId) &&
+          docId == 'account' &&
+          isValidPrivateAccount(incoming(), userId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']) &&
+          hasParentUser(userId);
+        allow delete: if false;
+      }
+
+      // Saved connector presets (credentials strictly excluded via hasOnly)
+      match /connectors/{connectorId} {
+        allow get: if isValidId(userId) && isValidId(connectorId) && isOwner(userId) && hasParentUser(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(connectorId) &&
+          isValidSavedConnector(incoming(), userId) &&
+          incoming().keys().hasAll(['ownerId', 'name', 'mode', 'serverType', 'endpoint', 'topic', 'defaultNodeId', 'intervalMs', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['ownerId', 'name', 'mode', 'serverType', 'endpoint', 'topic', 'defaultNodeId', 'intervalMs', 'createdAt', 'updatedAt']) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          hasParentUser(userId);
+        allow update: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(connectorId) &&
+          isValidSavedConnector(incoming(), userId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'mode', 'serverType', 'endpoint', 'topic', 'defaultNodeId', 'intervalMs', 'updatedAt']) &&
+          hasParentUser(userId);
+        allow delete: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(connectorId) &&
+          existing().ownerId == request.auth.uid &&
+          hasParentUser(userId);
+      }
+
+      // Immutable saved investigation snapshots
+      match /snapshots/{snapshotId} {
+        allow get: if isValidId(userId) && isValidId(snapshotId) && isOwner(userId) && hasParentUser(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(snapshotId) &&
+          isValidSavedSnapshot(incoming(), userId) &&
+          incoming().keys().hasAll(['ownerId', 'sourceLabel', 'rootCause', 'status', 'severity', 'confidence', 'anomalyCount', 'windowSize', 'summary', 'createdAt']) &&
+          incoming().keys().hasOnly(['ownerId', 'sourceLabel', 'rootCause', 'status', 'severity', 'confidence', 'anomalyCount', 'windowSize', 'summary', 'createdAt']) &&
+          incoming().createdAt == request.time &&
+          hasParentUser(userId);
+        allow update: if false;
+        allow delete: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(snapshotId) &&
+          existing().ownerId == request.auth.uid &&
+          hasParentUser(userId);
+      }
+    }
+  }
+}

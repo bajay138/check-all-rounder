@@ -1,0 +1,1056 @@
+{
+  "scenario_id": "sensor_stuck",
+  "scenario_name": "Sensor Stuck Value",
+  "executed_at": "2026-12-22T03:48:29.037Z",
+  "expected_root_cause": "sensor_stuck",
+  "diagnosed_root_cause": "sensor_stuck",
+  "validation_status": "confirmed",
+  "passed": true,
+  "pass_criteria": {
+    "expected_root_cause": "sensor_stuck",
+    "min_combined_f1": 0.75,
+    "min_segments": 1
+  },
+  "detected_segments": [
+    {
+      "start_index": 43,
+      "end_index": 59,
+      "length": 17,
+      "start_timestamp": "2026-12-22T03:46:04.027Z",
+      "end_timestamp": "2026-12-22T03:47:24.027Z",
+      "peak_combined_score": 0.923,
+      "peak_if_score": 0.86,
+      "peak_threshold_score": 1,
+      "affected_channels": [
+        "temperature_c",
+        "cpu_usage"
+      ],
+      "triggered_rules": [
+        "sensor_stuck:cpu_usage",
+        "sensor_stuck:temperature_c"
+      ]
+    }
+  ],
+  "evaluation": {
+    "labeled_count": 72,
+    "isolation_forest": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 17,
+      "fp": 0,
+      "tn": 55,
+      "fn": 0
+    },
+    "threshold_detector": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 17,
+      "fp": 0,
+      "tn": 55,
+      "fn": 0
+    },
+    "combined": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 17,
+      "fp": 0,
+      "tn": 55,
+      "fn": 0
+    }
+  },
+  "peak_if_score": 0.86,
+  "peak_threshold_score": 1,
+  "peak_combined_score": 0.923,
+  "report": {
+    "report_id": "rep-ae6bccb71e",
+    "generated_at": "2026-12-22T03:48:29.037Z",
+    "window_size": 72,
+    "anomaly_count": 17,
+    "status": "critical",
+    "root_cause_classification": "sensor_stuck",
+    "severity": "high",
+    "confidence": 0.99,
+    "validation_status": "confirmed",
+    "agreement_rate": 1,
+    "top_contributing_features": [
+      {
+        "feature": "temperature_c",
+        "contribution": 0.3646
+      },
+      {
+        "feature": "cpu_usage",
+        "contribution": 0.317
+      },
+      {
+        "feature": "packet_loss",
+        "contribution": 0.1051
+      },
+      {
+        "feature": "latency_ms",
+        "contribution": 0.0772
+      },
+      {
+        "feature": "memory_usage",
+        "contribution": 0.0693
+      },
+      {
+        "feature": "throughput_rps",
+        "contribution": 0.0668
+      }
+    ],
+    "anomalous_segments": [
+      {
+        "start_index": 43,
+        "end_index": 59,
+        "length": 17,
+        "start_timestamp": "2026-12-22T03:46:04.027Z",
+        "end_timestamp": "2026-12-22T03:47:24.027Z",
+        "peak_combined_score": 0.923,
+        "peak_if_score": 0.86,
+        "peak_threshold_score": 1,
+        "affected_channels": [
+          "temperature_c",
+          "cpu_usage"
+        ],
+        "triggered_rules": [
+          "sensor_stuck:cpu_usage",
+          "sensor_stuck:temperature_c"
+        ]
+      }
+    ],
+    "evaluation": {
+      "labeled_count": 72,
+      "isolation_forest": {
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "tp": 17,
+        "fp": 0,
+        "tn": 55,
+        "fn": 0
+      },
+      "threshold_detector": {
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "tp": 17,
+        "fp": 0,
+        "tn": 55,
+        "fn": 0
+      },
+      "combined": {
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "tp": 17,
+        "fp": 0,
+        "tn": 55,
+        "fn": 0
+      }
+    },
+    "executive_summary": "Analyzed 72 telemetry samples. Detected 17 anomalous points across 1 contiguous segment(s). Primary diagnosis: sensor_stuck (severity: high, confidence: 99%, validation: confirmed). Issues found: sensor_stuck:cpu_usage, sensor_stuck:temperature_c.",
+    "recommended_actions": [
+      "Confirm which telemetry channel is reporting repeated identical values.",
+      "Check the telemetry collector heartbeat and restart the agent if the feed is stalled.",
+      "Exclude the frozen channel from autoscaling or alert decisions until live updates resume.",
+      "Verify fresh timestamped readings arrive with normal variance."
+    ],
+    "stages": [
+      {
+        "stage": "Observe",
+        "stage_number": 1,
+        "started_at": "2026-12-22T03:48:29.036Z",
+        "duration_ms": 3.178,
+        "summary": "Observed 72 samples across 6 telemetry channels on cluster-node-01.",
+        "reasoning": [
+          "Ingested window of 72 telemetry sample(s) from 1 node(s).",
+          "CPU mean=40.6%, Latency max=46.8ms, Thermal slope=0.0202°C/tick.",
+          "Packet loss peak=0.57%, Throughput min=432.86 rps."
+        ],
+        "payload": {
+          "count": 72,
+          "nodes": [
+            "cluster-node-01"
+          ],
+          "channel_stats": {
+            "cpu_usage": {
+              "mean": 40.6,
+              "std": 4.36,
+              "min": 29.34,
+              "max": 48.2,
+              "latest": 40.01,
+              "slope": 0.0476
+            },
+            "memory_usage": {
+              "mean": 48.85,
+              "std": 2.56,
+              "min": 44.43,
+              "max": 54.53,
+              "latest": 46.93,
+              "slope": -0.0274
+            },
+            "latency_ms": {
+              "mean": 37.51,
+              "std": 3.35,
+              "min": 29.57,
+              "max": 46.8,
+              "latest": 31.63,
+              "slope": -0.0113
+            },
+            "temperature_c": {
+              "mean": 46.89,
+              "std": 1.45,
+              "min": 43.16,
+              "max": 49.42,
+              "latest": 46.17,
+              "slope": 0.0202
+            },
+            "packet_loss": {
+              "mean": 0.33,
+              "std": 0.09,
+              "min": 0.22,
+              "max": 0.57,
+              "latest": 0.32,
+              "slope": -0.0001
+            },
+            "throughput_rps": {
+              "mean": 480.89,
+              "std": 25.81,
+              "min": 432.86,
+              "max": 537.74,
+              "latest": 491.52,
+              "slope": 0.073
+            }
+          }
+        }
+      },
+      {
+        "stage": "Investigate",
+        "stage_number": 2,
+        "started_at": "2026-12-22T03:48:29.036Z",
+        "duration_ms": 0.104,
+        "summary": "Identified 1 anomalous segment(s) (17 total points).",
+        "reasoning": [
+          "Isolated 1 contiguous anomalous segment(s) totaling 17 sample(s).",
+          "Longest segment spans index 43..59 (peak score 0.923).",
+          "Extracted surrounding pre/post context windows for feature attribution."
+        ],
+        "payload": {
+          "segment_count": 1,
+          "segments": [
+            {
+              "range": "43..59",
+              "peak_combined_score": 0.923,
+              "affected_channels": [
+                "temperature_c",
+                "cpu_usage"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "stage": "Diagnose",
+        "stage_number": 3,
+        "started_at": "2026-12-22T03:48:29.036Z",
+        "duration_ms": 0.159,
+        "summary": "Diagnosed sensor_stuck (severity=high, confidence=99%).",
+        "reasoning": [
+          "Top feature contributions: temperature_c (36%), cpu_usage (32%), packet_loss (11%).",
+          "Temporal profile: 1 segment(s), avg length 17.0 ticks, failing channels=0.",
+          "Classified root cause as 'sensor_stuck' with 99% evidence-calibrated confidence."
+        ],
+        "payload": {
+          "root_cause": "sensor_stuck",
+          "severity": "high",
+          "active_failing_channels": 0
+        }
+      },
+      {
+        "stage": "Validate",
+        "stage_number": 4,
+        "started_at": "2026-12-22T03:48:29.036Z",
+        "duration_ms": 0.006,
+        "summary": "Validation status: confirmed (100.0% IF/Threshold agreement).",
+        "reasoning": [
+          "Cross-checked 17 anomalous samples: both agreed on 17, IF-only=0, Threshold-only=0.",
+          "Overall point-level detector agreement: 100.0%.",
+          "Ground-truth evaluation F1: Combined=1.000, IF=1.000, Threshold=1.000."
+        ],
+        "payload": {
+          "validation_status": "confirmed",
+          "agreement_rate": 1,
+          "segment_count": 1,
+          "root_cause_verified": "sensor_stuck"
+        }
+      },
+      {
+        "stage": "Report",
+        "stage_number": 5,
+        "started_at": "2026-12-22T03:48:29.036Z",
+        "duration_ms": 0.042,
+        "summary": "Analyzed 72 telemetry samples. Detected 17 anomalous points across 1 contiguous segment(s). Primary diagnosis: sensor_stuck (severity: high, confidence: 99%, validation: confirmed). Issues found: sensor_stuck:cpu_usage, sensor_stuck:temperature_c.",
+        "reasoning": [
+          "Synthesized structured investigation report across 1 segment(s).",
+          "Attached 4 actionable remediation step(s).",
+          "Recorded evaluation metrics: Combined F1=1.000."
+        ],
+        "payload": {
+          "status": "critical",
+          "root_cause": "sensor_stuck",
+          "severity": "high",
+          "confidence": 0.99,
+          "validation_status": "confirmed"
+        }
+      }
+    ],
+    "intelligence": {
+      "predictive_detection": {
+        "horizon_ticks": 6,
+        "overall_risk": 0.252,
+        "risk_level": "low",
+        "next_anomaly_probability": 0.214,
+        "score_slope": -0.0542,
+        "summary": "All 6 channels remain within stable forecast margins over the next 6 ticks.",
+        "channels": [
+          {
+            "channel": "cpu_usage",
+            "label": "CPU Utilization",
+            "current_value": 40.01,
+            "projected_value_6t": 40.84,
+            "slope_per_tick": 0.138,
+            "threshold": 82,
+            "ticks_to_breach": null,
+            "risk_score": 0.1,
+            "status": "stable"
+          },
+          {
+            "channel": "memory_usage",
+            "label": "Memory Usage",
+            "current_value": 46.93,
+            "projected_value_6t": 45.65,
+            "slope_per_tick": -0.214,
+            "threshold": 84,
+            "ticks_to_breach": null,
+            "risk_score": 0.307,
+            "status": "stable"
+          },
+          {
+            "channel": "latency_ms",
+            "label": "P95 Latency",
+            "current_value": 31.63,
+            "projected_value_6t": 32.51,
+            "slope_per_tick": 0.147,
+            "threshold": 145,
+            "ticks_to_breach": null,
+            "risk_score": 0.1,
+            "status": "stable"
+          },
+          {
+            "channel": "temperature_c",
+            "label": "Node Temperature",
+            "current_value": 46.17,
+            "projected_value_6t": 45.64,
+            "slope_per_tick": -0.089,
+            "threshold": 74,
+            "ticks_to_breach": null,
+            "risk_score": 0.343,
+            "status": "stable"
+          },
+          {
+            "channel": "packet_loss",
+            "label": "Packet Loss",
+            "current_value": 0.32,
+            "projected_value_6t": 0.29,
+            "slope_per_tick": -0.004,
+            "threshold": 3.5,
+            "ticks_to_breach": null,
+            "risk_score": 0.05,
+            "status": "stable"
+          },
+          {
+            "channel": "throughput_rps",
+            "label": "Throughput RPS",
+            "current_value": 491.52,
+            "projected_value_6t": 497.05,
+            "slope_per_tick": 0.921,
+            "threshold": 220,
+            "ticks_to_breach": null,
+            "risk_score": 0.246,
+            "status": "stable"
+          }
+        ]
+      },
+      "dependency_graph": {
+        "root_node_id": "root_cause",
+        "nodes": [
+          {
+            "id": "cpu_usage",
+            "label": "CPU Compute",
+            "role": "resource",
+            "score": 0.317,
+            "health": "failing",
+            "x": 110,
+            "y": 70
+          },
+          {
+            "id": "memory_usage",
+            "label": "Memory Pool",
+            "role": "resource",
+            "score": 0.069,
+            "health": "normal",
+            "x": 110,
+            "y": 170
+          },
+          {
+            "id": "packet_loss",
+            "label": "Network NIC",
+            "role": "network",
+            "score": 0.105,
+            "health": "normal",
+            "x": 110,
+            "y": 270
+          },
+          {
+            "id": "temperature_c",
+            "label": "Thermal Bus",
+            "role": "thermal",
+            "score": 0.365,
+            "health": "failing",
+            "x": 330,
+            "y": 70
+          },
+          {
+            "id": "latency_ms",
+            "label": "P95 Latency",
+            "role": "service",
+            "score": 0.077,
+            "health": "normal",
+            "x": 330,
+            "y": 210
+          },
+          {
+            "id": "throughput_rps",
+            "label": "Throughput",
+            "role": "service",
+            "score": 0.067,
+            "health": "normal",
+            "x": 540,
+            "y": 170
+          },
+          {
+            "id": "root_cause",
+            "label": "sensor stuck",
+            "role": "diagnosis",
+            "score": 0.923,
+            "health": "failing",
+            "x": 720,
+            "y": 140
+          }
+        ],
+        "edges": [
+          {
+            "source": "cpu_usage",
+            "target": "temperature_c",
+            "weight": 0.78,
+            "correlation": 0.779,
+            "lag_ticks": 1,
+            "active": true,
+            "mechanism": "Thermal dissipation lag"
+          },
+          {
+            "source": "cpu_usage",
+            "target": "latency_ms",
+            "weight": 0.2,
+            "correlation": -0.13,
+            "lag_ticks": 0,
+            "active": false,
+            "mechanism": "Run-queue contention"
+          },
+          {
+            "source": "memory_usage",
+            "target": "latency_ms",
+            "weight": 0.2,
+            "correlation": -0.173,
+            "lag_ticks": 1,
+            "active": false,
+            "mechanism": "GC & swap pressure"
+          },
+          {
+            "source": "packet_loss",
+            "target": "latency_ms",
+            "weight": 0.2,
+            "correlation": 0.005,
+            "lag_ticks": 0,
+            "active": false,
+            "mechanism": "TCP retransmit stalls"
+          },
+          {
+            "source": "latency_ms",
+            "target": "throughput_rps",
+            "weight": 0.2,
+            "correlation": -0.008,
+            "lag_ticks": 0,
+            "active": false,
+            "mechanism": "Concurrency saturation"
+          },
+          {
+            "source": "temperature_c",
+            "target": "root_cause",
+            "weight": 0.8,
+            "correlation": 0.365,
+            "lag_ticks": 0,
+            "active": true,
+            "mechanism": "Thermal contribution"
+          },
+          {
+            "source": "throughput_rps",
+            "target": "root_cause",
+            "weight": 0.25,
+            "correlation": 0.077,
+            "lag_ticks": 0,
+            "active": true,
+            "mechanism": "SLA impact sink"
+          }
+        ],
+        "critical_path": [
+          "cpu_usage",
+          "temperature_c",
+          "root_cause"
+        ]
+      },
+      "evidence_correlation": {
+        "avg_detector_agreement": 1,
+        "corroborated_signals": 17,
+        "top_pairs": [
+          {
+            "channel_a": "cpu_usage",
+            "channel_b": "temperature_c",
+            "correlation": 0.779,
+            "co_anomaly_rate": 1,
+            "strength": "strong",
+            "interpretation": "Compute saturation drives thermal rise"
+          },
+          {
+            "channel_a": "cpu_usage",
+            "channel_b": "memory_usage",
+            "correlation": 0.295,
+            "co_anomaly_rate": 0.059,
+            "strength": "weak",
+            "interpretation": "Co-scheduled workload growth across CPU & RAM"
+          },
+          {
+            "channel_a": "memory_usage",
+            "channel_b": "latency_ms",
+            "correlation": -0.173,
+            "co_anomaly_rate": 0,
+            "strength": "weak",
+            "interpretation": "Heap/GC pressure degrades request service time"
+          },
+          {
+            "channel_a": "cpu_usage",
+            "channel_b": "latency_ms",
+            "correlation": -0.13,
+            "co_anomaly_rate": 0.235,
+            "strength": "weak",
+            "interpretation": "Scheduler contention elevates tail response latency"
+          },
+          {
+            "channel_a": "packet_loss",
+            "channel_b": "throughput_rps",
+            "correlation": -0.065,
+            "co_anomaly_rate": 0,
+            "strength": "weak",
+            "interpretation": "Link drops collapse effective cluster throughput"
+          },
+          {
+            "channel_a": "latency_ms",
+            "channel_b": "throughput_rps",
+            "correlation": -0.008,
+            "co_anomaly_rate": 0,
+            "strength": "weak",
+            "interpretation": "Queueing delay throttles request completion rate"
+          },
+          {
+            "channel_a": "packet_loss",
+            "channel_b": "latency_ms",
+            "correlation": 0.005,
+            "co_anomaly_rate": 0,
+            "strength": "weak",
+            "interpretation": "Retransmissions inflate P95 network round-trip latency"
+          }
+        ],
+        "summary": "Detected 1 strong cross-channel correlation(s) with 17 dual-detector corroborated sample(s)."
+      },
+      "incident_timeline": [
+        {
+          "id": "ev-baseline",
+          "tick_index": 0,
+          "timestamp": "2026-12-22T03:42:29.027Z",
+          "phase": "baseline",
+          "severity": "info",
+          "title": "Telemetry Baseline Synchronized",
+          "detail": "Window initialized on cluster-node-01 with 72 samples.",
+          "channels": [
+            "cpu_usage",
+            "memory_usage",
+            "latency_ms"
+          ]
+        },
+        {
+          "id": "ev-precursor",
+          "tick_index": 42,
+          "timestamp": "2026-12-22T03:45:59.027Z",
+          "phase": "precursor",
+          "severity": "warning",
+          "title": "Pre-Incident Anomaly Drift Signal",
+          "detail": "Isolation Forest elevated to 0.481 ahead of threshold breach.",
+          "channels": [
+            "temperature_c"
+          ]
+        },
+        {
+          "id": "ev-onset-0",
+          "tick_index": 43,
+          "timestamp": "2026-12-22T03:46:04.027Z",
+          "phase": "onset",
+          "severity": "critical",
+          "title": "Segment #1 Onset (temperature_c, cpu_usage)",
+          "detail": "Triggered rules: sensor_stuck:cpu_usage, sensor_stuck:temperature_c.",
+          "channels": [
+            "temperature_c",
+            "cpu_usage"
+          ]
+        },
+        {
+          "id": "ev-peak-0",
+          "tick_index": 43,
+          "timestamp": "2026-12-22T03:46:04.027Z",
+          "phase": "peak",
+          "severity": "critical",
+          "title": "Segment #1 Peak Severity (0.923)",
+          "detail": "CPU 41.4%, Latency 36ms, Loss 0.23%.",
+          "channels": [
+            "temperature_c",
+            "cpu_usage"
+          ]
+        },
+        {
+          "id": "ev-recovery-0",
+          "tick_index": 60,
+          "timestamp": "2026-12-22T03:47:29.027Z",
+          "phase": "recovery",
+          "severity": "info",
+          "title": "Segment #1 Recovered to Baseline",
+          "detail": "Telemetry returned inside nominal operating manifold after 17 tick(s).",
+          "channels": [
+            "temperature_c",
+            "cpu_usage"
+          ]
+        },
+        {
+          "id": "ev-diagnosis",
+          "tick_index": 71,
+          "timestamp": "2026-12-22T03:48:24.027Z",
+          "phase": "diagnosis",
+          "severity": "warning",
+          "title": "Agentic Diagnosis Finalized: sensor stuck",
+          "detail": "5-stage Observe→Report pipeline completed (100.0% detector agreement).",
+          "channels": [
+            "temperature_c",
+            "cpu_usage"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "sensor_stuck",
+          "label": "Sensor Stuck / Frozen Telemetry",
+          "probability": 0.61,
+          "rank": 1,
+          "status": "primary",
+          "supporting_evidence": [
+            "Zero-variance constant window rule triggered"
+          ],
+          "contradicting_evidence": [
+            "None"
+          ]
+        },
+        {
+          "id": "sustained_latency_degradation",
+          "label": "Sustained Latency Degradation",
+          "probability": 0.091,
+          "rank": 2,
+          "status": "ruled_out",
+          "supporting_evidence": [
+            "Mean anomalous P95 latency 36.1 ms",
+            "Throughput coupling corr=-0.01"
+          ],
+          "contradicting_evidence": [
+            "Mean latency remains below SLA ceiling"
+          ]
+        },
+        {
+          "id": "correlated_multi_channel_failure",
+          "label": "Correlated Multi-Channel Failure",
+          "probability": 0.084,
+          "rank": 3,
+          "status": "ruled_out",
+          "supporting_evidence": [
+            "1 strong channel correlation pairs",
+            "Dual-detector agreement on 17 ticks"
+          ],
+          "contradicting_evidence": [
+            "Fault remains localized rather than node-wide cascade"
+          ]
+        },
+        {
+          "id": "sudden_spike",
+          "label": "Sudden Resource & Latency Spike",
+          "probability": 0.078,
+          "rank": 4,
+          "status": "ruled_out",
+          "supporting_evidence": [
+            "Transient CPU variance checked"
+          ],
+          "contradicting_evidence": [
+            "Sustained across 17 ticks (>10 spike window)"
+          ]
+        },
+        {
+          "id": "gradual_drift",
+          "label": "Gradual Thermal & Memory Drift",
+          "probability": 0.071,
+          "rank": 5,
+          "status": "ruled_out",
+          "supporting_evidence": [
+            "Temperature drift slope -0.000°C/tick",
+            "Memory slope -0.248%/tick"
+          ],
+          "contradicting_evidence": [
+            "Slopes near zero; non-monotonic profile"
+          ]
+        },
+        {
+          "id": "intermittent_dropouts",
+          "label": "Intermittent Network Dropouts",
+          "probability": 0.065,
+          "rank": 6,
+          "status": "ruled_out",
+          "supporting_evidence": [
+            "Peak packet loss 0.57% across 1 burst(s)",
+            "Loss/throughput corr=-0.06"
+          ],
+          "contradicting_evidence": [
+            "Packet loss within healthy link tolerance"
+          ]
+        }
+      ]
+    },
+    "affected_services": [
+      {
+        "id": "telemetry-agent",
+        "name": "telemetry-agent",
+        "tier": "agent",
+        "status": "impacted",
+        "impact_score": 0.95,
+        "summary": "Detected frozen/stuck channel readings across consecutive ticks.",
+        "key_metric": "46.2°C node"
+      },
+      {
+        "id": "ingress-edge",
+        "name": "ingress-edge",
+        "tier": "network",
+        "status": "healthy",
+        "impact_score": 0.142,
+        "summary": "Stable ingress traffic at 492 rps.",
+        "key_metric": "0.32% loss"
+      },
+      {
+        "id": "api-gateway",
+        "name": "api-gateway",
+        "tier": "api",
+        "status": "healthy",
+        "impact_score": 0.12,
+        "summary": "Serving requests with 0.29% error rate.",
+        "key_metric": "32ms p95"
+      },
+      {
+        "id": "postgres-primary",
+        "name": "postgres-primary",
+        "tier": "database",
+        "status": "healthy",
+        "impact_score": 0.013,
+        "summary": "Query latency estimated at 13.9ms.",
+        "key_metric": "13.9ms query"
+      },
+      {
+        "id": "auth-service",
+        "name": "auth-service",
+        "tier": "api",
+        "status": "healthy",
+        "impact_score": 0.012,
+        "summary": "Healthy token throughput and cache hit profile.",
+        "key_metric": "46.9% RAM"
+      },
+      {
+        "id": "worker-pool",
+        "name": "worker-pool",
+        "tier": "compute",
+        "status": "healthy",
+        "impact_score": 0,
+        "summary": "Thermal & compute utilization within operating window.",
+        "key_metric": "40.0% CPU"
+      }
+    ],
+    "correlated_logs": [
+      {
+        "id": "log-inf-71",
+        "timestamp": "2026-12-22T03:48:24.027Z",
+        "tick_index": 71,
+        "level": "INFO",
+        "service": "telemetry-agent",
+        "channel": "health_check",
+        "message": "[cluster-node-01] Sample OK · CPU=40.0% RAM=46.9% LAT=32ms TEMP=46.2°C RPS=492"
+      },
+      {
+        "id": "log-inf-70",
+        "timestamp": "2026-12-22T03:48:19.027Z",
+        "tick_index": 70,
+        "level": "INFO",
+        "service": "telemetry-agent",
+        "channel": "health_check",
+        "message": "[cluster-node-01] Sample OK · CPU=40.7% RAM=46.3% LAT=39ms TEMP=46.2°C RPS=491"
+      },
+      {
+        "id": "log-inf-69",
+        "timestamp": "2026-12-22T03:48:14.027Z",
+        "tick_index": 69,
+        "level": "INFO",
+        "service": "telemetry-agent",
+        "channel": "health_check",
+        "message": "[cluster-node-01] Sample OK · CPU=45.1% RAM=44.5% LAT=39ms TEMP=45.6°C RPS=468"
+      },
+      {
+        "id": "log-inf-68",
+        "timestamp": "2026-12-22T03:48:09.027Z",
+        "tick_index": 68,
+        "level": "INFO",
+        "service": "telemetry-agent",
+        "channel": "health_check",
+        "message": "[cluster-node-01] Sample OK · CPU=42.8% RAM=44.7% LAT=40ms TEMP=46.1°C RPS=511"
+      },
+      {
+        "id": "log-inf-67",
+        "timestamp": "2026-12-22T03:48:04.027Z",
+        "tick_index": 67,
+        "level": "INFO",
+        "service": "telemetry-agent",
+        "channel": "health_check",
+        "message": "[cluster-node-01] Sample OK · CPU=46.4% RAM=45.3% LAT=38ms TEMP=49.0°C RPS=491"
+      },
+      {
+        "id": "log-inf-66",
+        "timestamp": "2026-12-22T03:47:59.027Z",
+        "tick_index": 66,
+        "level": "INFO",
+        "service": "telemetry-agent",
+        "channel": "health_check",
+        "message": "[cluster-node-01] Sample OK · CPU=42.5% RAM=48.0% LAT=37ms TEMP=47.8°C RPS=507"
+      },
+      {
+        "id": "log-inf-65",
+        "timestamp": "2026-12-22T03:47:54.027Z",
+        "tick_index": 65,
+        "level": "INFO",
+        "service": "telemetry-agent",
+        "channel": "health_check",
+        "message": "[cluster-node-01] Sample OK · CPU=46.3% RAM=45.5% LAT=39ms TEMP=47.6°C RPS=524"
+      },
+      {
+        "id": "log-inf-64",
+        "timestamp": "2026-12-22T03:47:49.027Z",
+        "tick_index": 64,
+        "level": "INFO",
+        "service": "telemetry-agent",
+        "channel": "health_check",
+        "message": "[cluster-node-01] Sample OK · CPU=45.6% RAM=44.9% LAT=41ms TEMP=49.4°C RPS=505"
+      },
+      {
+        "id": "log-inf-63",
+        "timestamp": "2026-12-22T03:47:44.027Z",
+        "tick_index": 63,
+        "level": "INFO",
+        "service": "telemetry-agent",
+        "channel": "health_check",
+        "message": "[cluster-node-01] Sample OK · CPU=44.7% RAM=46.4% LAT=42ms TEMP=46.2°C RPS=513"
+      },
+      {
+        "id": "log-inf-62",
+        "timestamp": "2026-12-22T03:47:39.027Z",
+        "tick_index": 62,
+        "level": "INFO",
+        "service": "telemetry-agent",
+        "channel": "health_check",
+        "message": "[cluster-node-01] Sample OK · CPU=43.3% RAM=49.1% LAT=39ms TEMP=47.3°C RPS=498"
+      },
+      {
+        "id": "log-inf-61",
+        "timestamp": "2026-12-22T03:47:34.027Z",
+        "tick_index": 61,
+        "level": "INFO",
+        "service": "telemetry-agent",
+        "channel": "health_check",
+        "message": "[cluster-node-01] Sample OK · CPU=38.4% RAM=46.0% LAT=37ms TEMP=47.8°C RPS=496"
+      },
+      {
+        "id": "log-inf-60",
+        "timestamp": "2026-12-22T03:47:29.027Z",
+        "tick_index": 60,
+        "level": "INFO",
+        "service": "telemetry-agent",
+        "channel": "health_check",
+        "message": "[cluster-node-01] Sample OK · CPU=41.1% RAM=48.6% LAT=38ms TEMP=47.6°C RPS=498"
+      },
+      {
+        "id": "log-err-59",
+        "timestamp": "2026-12-22T03:47:24.027Z",
+        "tick_index": 59,
+        "level": "ERROR",
+        "service": "telemetry-agent",
+        "channel": "sensor_stuck:cpu_usage",
+        "message": "[cluster-node-01] Rule triggered (sensor_stuck:cpu_usage) · CPU=41.4% RAM=47.2% LAT=35ms TEMP=47.8°C LOSS=0.25% IF=0.86"
+      },
+      {
+        "id": "log-err-58",
+        "timestamp": "2026-12-22T03:47:19.027Z",
+        "tick_index": 58,
+        "level": "ERROR",
+        "service": "telemetry-agent",
+        "channel": "sensor_stuck:cpu_usage",
+        "message": "[cluster-node-01] Rule triggered (sensor_stuck:cpu_usage) · CPU=41.4% RAM=47.3% LAT=33ms TEMP=47.8°C LOSS=0.42% IF=0.86"
+      },
+      {
+        "id": "log-err-57",
+        "timestamp": "2026-12-22T03:47:14.027Z",
+        "tick_index": 57,
+        "level": "ERROR",
+        "service": "telemetry-agent",
+        "channel": "sensor_stuck:cpu_usage",
+        "message": "[cluster-node-01] Rule triggered (sensor_stuck:cpu_usage) · CPU=41.4% RAM=47.5% LAT=35ms TEMP=47.8°C LOSS=0.52% IF=0.86"
+      },
+      {
+        "id": "log-err-56",
+        "timestamp": "2026-12-22T03:47:09.027Z",
+        "tick_index": 56,
+        "level": "ERROR",
+        "service": "telemetry-agent",
+        "channel": "sensor_stuck:cpu_usage",
+        "message": "[cluster-node-01] Rule triggered (sensor_stuck:cpu_usage) · CPU=41.4% RAM=49.3% LAT=33ms TEMP=47.8°C LOSS=0.25% IF=0.86"
+      },
+      {
+        "id": "log-err-55",
+        "timestamp": "2026-12-22T03:47:04.027Z",
+        "tick_index": 55,
+        "level": "ERROR",
+        "service": "telemetry-agent",
+        "channel": "sensor_stuck:cpu_usage",
+        "message": "[cluster-node-01] Rule triggered (sensor_stuck:cpu_usage) · CPU=41.4% RAM=48.6% LAT=38ms TEMP=47.8°C LOSS=0.42% IF=0.86"
+      },
+      {
+        "id": "log-err-54",
+        "timestamp": "2026-12-22T03:46:59.027Z",
+        "tick_index": 54,
+        "level": "ERROR",
+        "service": "telemetry-agent",
+        "channel": "sensor_stuck:cpu_usage",
+        "message": "[cluster-node-01] Rule triggered (sensor_stuck:cpu_usage) · CPU=41.4% RAM=49.6% LAT=36ms TEMP=47.8°C LOSS=0.39% IF=0.86"
+      },
+      {
+        "id": "log-err-53",
+        "timestamp": "2026-12-22T03:46:54.027Z",
+        "tick_index": 53,
+        "level": "ERROR",
+        "service": "telemetry-agent",
+        "channel": "sensor_stuck:cpu_usage",
+        "message": "[cluster-node-01] Rule triggered (sensor_stuck:cpu_usage) · CPU=41.4% RAM=50.3% LAT=31ms TEMP=47.8°C LOSS=0.34% IF=0.86"
+      },
+      {
+        "id": "log-err-52",
+        "timestamp": "2026-12-22T03:46:49.027Z",
+        "tick_index": 52,
+        "level": "ERROR",
+        "service": "telemetry-agent",
+        "channel": "sensor_stuck:cpu_usage",
+        "message": "[cluster-node-01] Rule triggered (sensor_stuck:cpu_usage) · CPU=41.4% RAM=52.2% LAT=38ms TEMP=47.8°C LOSS=0.57% IF=0.86"
+      },
+      {
+        "id": "log-err-51",
+        "timestamp": "2026-12-22T03:46:44.027Z",
+        "tick_index": 51,
+        "level": "ERROR",
+        "service": "telemetry-agent",
+        "channel": "sensor_stuck:cpu_usage",
+        "message": "[cluster-node-01] Rule triggered (sensor_stuck:cpu_usage) · CPU=41.4% RAM=49.7% LAT=38ms TEMP=47.8°C LOSS=0.23% IF=0.86"
+      },
+      {
+        "id": "log-err-50",
+        "timestamp": "2026-12-22T03:46:39.027Z",
+        "tick_index": 50,
+        "level": "ERROR",
+        "service": "telemetry-agent",
+        "channel": "sensor_stuck:cpu_usage",
+        "message": "[cluster-node-01] Rule triggered (sensor_stuck:cpu_usage) · CPU=41.4% RAM=51.3% LAT=38ms TEMP=47.8°C LOSS=0.23% IF=0.86"
+      }
+    ],
+    "active_alerts": [
+      {
+        "id": "alert-stuck-sensor",
+        "timestamp": "2026-12-22T03:46:04.027Z",
+        "severity": "critical",
+        "title": "Frozen / Stuck Telemetry Sensor",
+        "service": "telemetry-agent",
+        "channel": "sensor_integrity",
+        "observed": "Identical readings",
+        "limit": "6+ ticks flat",
+        "explanation": "Stalled collector daemon or frozen probe detected."
+      }
+    ],
+    "recommendations": [
+      {
+        "id": "rec-sensor-1",
+        "category": "immediate",
+        "priority": "P1",
+        "title": "Verify telemetry collector heartbeat and log freshness",
+        "service": "telemetry-agent",
+        "rationale": "Confirm collector is publishing fresh samples rather than cached snapshots.",
+        "read_only_command": "curl -s http://localhost:3000/api/health"
+      },
+      {
+        "id": "rec-baseline-1",
+        "category": "preventive",
+        "priority": "P3",
+        "title": "Maintain read-only anomaly alerting & periodic baseline validation",
+        "service": "telemetry-agent",
+        "rationale": "Re-run scenario benchmarks after major releases to keep detection F1 calibrated.",
+        "read_only_command": "curl -s http://localhost:3000/api/scenarios"
+      }
+    ],
+    "infra_metrics": {
+      "cpu_pct": 40,
+      "ram_pct": 46.9,
+      "network_loss_pct": 0.32,
+      "network_throughput_rps": 491.5,
+      "db_query_latency_ms": 13.9,
+      "db_pool_pct": 36.6,
+      "api_p95_ms": 31.6,
+      "api_error_rate_pct": 0.29,
+      "temp_c": 46.2,
+      "source_label": "Derived from telemetry"
+    },
+    "read_only_enforced": true
+  }
+}
